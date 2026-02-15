@@ -1,0 +1,103 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+.hero {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    min-height: 320px;
+    background: url("/images/BookcasePic.png") center/cover no-repeat;
+}
+
+    .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.55);
+    }
+
+    .hero > * {
+        position: relative;
+    }
+
+    .hero .btn {
+        transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+
+        .hero .btn:hover {
+            transform: translateY(-1px);
+        }
+/* Warm neutral page background (matches bookshelf vibe) */
+body {
+    background-color: #f3efe7;
+}
+/* Smooth reveal */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero {
+    animation: fadeUp 420ms ease-out both;
+}
+
+/* Subtle parallax feel (background moves a bit on scroll) */
+.hero {
+    background-attachment: fixed;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        background-attachment: scroll;
+    }
+}
+/* Glass navbar */
+.navbar {
+    background: rgba(243, 239, 231, 0.75) !important;
+    backdrop-filter: blur(8px);
+}
+
+    /* Active link look */
+    .navbar .nav-link.active {
+        font-weight: 600;
+        text-decoration: underline;
+        text-underline-offset: 6px;
+    }
+/* Elegant outline CTA */
+.btn-outline-light {
+    border-width: 2px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+}
+
+    .btn-outline-light:hover {
+        background: rgba(255,255,255,0.15);
+    }
+
+
+

@@ -1,0 +1,129 @@
+﻿@page
+@model Bookcase.Pages.SearchModel
+
+<!--Sökformulär (GET) -> parametrar hamnar i URL och binds till SearchModel-->
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+            <div>
+                <h1 class="h3 mb-1">Book Search</h1>
+                <p class="text-muted mb-0">Search by title, author, or filter by genre.</p>
+            </div>
+        </div>
+
+        <hr class="my-3" />
+
+        <form method="get" class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Title</label>
+                <input asp-for="Title" class="form-control" placeholder="Example: Midnight Rain" /> <!--Binder till SearchModel.Title-->
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Author</label>
+                <input asp-for="Author" class="form-control" placeholder="Example: Corets" /> <!--Binder till SerachModel.Author-->
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">Genre</label>
+                <select asp-for="Genre" class="form-select"> <!--Dropdown med genrer från Model.GenreOptions-->
+                    <option value="">All genres</option>
+                    @foreach (var g in Model.GenreOptions)
+                    {
+                        <option value="@g">@g</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Sort</label>
+                <select asp-for="Sort" class="form-select"> <!--Styr sortering i BookSearchService-->
+                    <option value="title">Title</option>
+                    <option value="author">Author</option>
+                    <option value="price">Price</option>
+                    <option value="date">Publish date</option>
+                </select>
+            </div>
+
+
+            <div class="col-12 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Search</button> <!--Startar sökning-->
+                <a asp-page="/Search" class="btn btn-outline-secondary">Clear</a> <!--Rensar sökning-->
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+@if (Model.Results is not null)
+{
+    <!--Resultatet visas först efter att användaren har sökt-->
+    @if (Model.Results.Count == 0)
+    {
+        <div class="alert alert-light border mb-0">
+            No results. Try a different title/author or clear filters.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between mb-2">
+                    <div class="text-muted">
+                        Hits: <strong>@Model.Results.Count</strong>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Author</th>
+                                <th>Genre</th>
+                                <th>Price</th>
+                                <th>Publish date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < Model.Results.Count; i++)
+                            {
+                                var b = Model.Results[i];
+                                var collapseId = $"desc-{i}";
+
+                                <tr>
+                                    <td class="fw-semibold">
+                                        @b.Title
+                                        <div class="mt-2">
+                                            <button class="btn btn-sm btn-outline-secondary"
+                                                    type="button"
+                                                    data-bs-toggle="collapse"
+                                                    data-bs-target="#@collapseId"
+                                                    aria-expanded="false"
+                                                    aria-controls="@collapseId">
+                                                Details
+                                            </button>
+                                        </div>
+                                    </td>
+                                    <td>@b.Author</td>
+                                    <td><span class="badge bg-light text-dark border">@b.Genre</span></td>
+                                    <td>@b.Price.ToString("0.00")</td>
+                                    <td>@b.PublishDate.ToString("yyyy-MM-dd")</td>
+                                </tr>
+
+                                <tr class="collapse" id="@collapseId">
+                                    <td colspan="5">
+                                        <div class="p-3 bg-light border rounded">
+                                            @b.Description <!--Visas när man klickar Details-->
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+       
+    }
+}

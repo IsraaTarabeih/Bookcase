@@ -1,0 +1,15 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Bookcase";
+}
+
+<div class="container py-4">
+    <!--Hero-sektion med bakgrundsbild och text-->
+	<div class="hero p-4 p-md-5 text-white shadow-sm">
+        <h1 class="display-6 fw-semibold mb-2">Welcome to Bookcase</h1>
+        <p class="lead mb-4">Search the catalog by title, author, genre, and explore descriptions.</p>
+
+        <a asp-page="/Search" class="btn btn-outline-light btn-lg">Go to Search</a> <!--Länk till söksidan-->
+    </div>
+</div>

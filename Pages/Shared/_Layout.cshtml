@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Bookcase</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" /> <!--Bootstrap styling-->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" /> <!--Egna styles (hero, bakgrund osv)-->
+    <link rel="stylesheet" href="~/Bookcase.styles.css" asp-append-version="true" /> <!--Auto-genererad styles->
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-light bg-white border-bottom box-shadow mb-3"> <!--Navbar som visas på alla sidor-->
+            <div class="container"> 
+                <a class="navbar-brand" asp-page="/Index">Bookcase</a> <!--Brand-länk som tar användaren till startsida-->
+            </div>
+        </nav>
+    </header>
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody() <!--Här renderas innehåll från aktuell sida (index/Search)-->
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted"> <!--Footer som visas på alla sidor-->
+        <div class="container">
+            &copy; 2026 - Bookcase
+        </div>
+    </footer>
+
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
